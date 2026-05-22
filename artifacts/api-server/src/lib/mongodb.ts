@@ -2,14 +2,20 @@ import mongoose from "mongoose";
 import { logger } from "./logger";
 
 export async function connectMongoDB(): Promise<void> {
-  const uri = process.env.MONGODB_URI?.trim();
+  let uri = process.env.MONGODB_URI?.trim() ?? "";
+
+  // Handle case where secret was saved as "KEY=value" instead of just the value
+  if (uri.includes("=") && !uri.startsWith("mongodb")) {
+    uri = uri.substring(uri.indexOf("=") + 1).trim();
+  }
+
   if (!uri) {
     throw new Error("MONGODB_URI environment variable is required");
   }
 
   if (!uri.startsWith("mongodb://") && !uri.startsWith("mongodb+srv://")) {
     throw new Error(
-      `MONGODB_URI must start with "mongodb://" or "mongodb+srv://". Got scheme: "${uri.split(":")[0]}"`
+      `MONGODB_URI must start with "mongodb://" or "mongodb+srv://". Got: "${uri.slice(0, 30)}..."`
     );
   }
 

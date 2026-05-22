@@ -163,6 +163,23 @@ export const AdminLoginResponse = zod.object({
 
 
 /**
+ * @summary Change admin password
+ */
+export const changePasswordBodyNewPasswordMin = 6;
+
+
+
+export const ChangePasswordBody = zod.object({
+  "currentPassword": zod.string(),
+  "newPassword": zod.string().min(changePasswordBodyNewPasswordMin)
+})
+
+export const ChangePasswordResponse = zod.object({
+  "success": zod.boolean()
+})
+
+
+/**
  * @summary Get current admin session
  */
 export const GetAdminMeResponse = zod.object({

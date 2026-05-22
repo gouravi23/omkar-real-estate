@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useGetAdminMe, useAdminLogout } from "@workspace/api-client-react";
 import { useEffect } from "react";
-import { Building2, LayoutDashboard, MessageSquare, LogOut, Loader2, Menu } from "lucide-react";
+import { Building2, LayoutDashboard, MessageSquare, LogOut, Loader2, Menu, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -60,6 +60,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       <Link href="/admin/inquiries" className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
         <MessageSquare className="h-4 w-4" />
         Inquiries
+      </Link>
+      <Link href="/admin/settings" className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+        <Settings className="h-4 w-4" />
+        Settings
       </Link>
     </>
   );

@@ -18,6 +18,7 @@ import AdminDashboard from "@/pages/admin/Dashboard";
 import AdminProperties from "@/pages/admin/Properties";
 import AdminPropertyForm from "@/pages/admin/PropertyForm";
 import AdminInquiries from "@/pages/admin/Inquiries";
+import AdminSettings from "@/pages/admin/Settings";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,9 @@ function Router() {
       </Route>
       <Route path="/admin/inquiries">
         <AdminLayout><AdminInquiries /></AdminLayout>
+      </Route>
+      <Route path="/admin/settings">
+        <AdminLayout><AdminSettings /></AdminLayout>
       </Route>
       <Route path="/admin">
         <AdminLayout><AdminDashboard /></AdminLayout>

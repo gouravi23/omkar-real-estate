@@ -164,6 +164,12 @@ export interface AdminCredentials {
   password: string;
 }
 
+export interface ChangePasswordInput {
+  currentPassword: string;
+  /** @minLength 6 */
+  newPassword: string;
+}
+
 export interface AdminInfo {
   id: string;
   email: string;
@@ -235,6 +241,10 @@ export const ListPropertiesListingType = {
   rent: 'rent',
   lease: 'lease',
 } as const;
+
+export type ChangePassword200 = {
+  success: boolean;
+};
 
 export type AdminListPropertiesParams = {
 page?: number;

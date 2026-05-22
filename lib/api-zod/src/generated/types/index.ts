@@ -10,6 +10,8 @@ export * from './adminCredentials';
 export * from './adminInfo';
 export * from './adminListPropertiesParams';
 export * from './authResponse';
+export * from './changePassword200';
+export * from './changePasswordInput';
 export * from './dashboardStats';
 export * from './dashboardStatsByType';
 export * from './featuredToggle';

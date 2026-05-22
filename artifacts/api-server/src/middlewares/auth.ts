@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 const JWT_SECRET = process.env.SESSION_SECRET ?? "omkar-re-secret";
 
 export interface AuthRequest extends Request {
-  adminId?: number;
+  adminId?: string;
   adminEmail?: string;
   adminRole?: string;
 }
@@ -22,7 +22,7 @@ export function requireAuth(
   const token = authHeader.slice(7);
   try {
     const payload = jwt.verify(token, JWT_SECRET) as {
-      id: number;
+      id: string;
       email: string;
       role: string;
     };
@@ -35,6 +35,6 @@ export function requireAuth(
   }
 }
 
-export function signToken(payload: { id: number; email: string; role: string }) {
+export function signToken(payload: { id: string; email: string; role: string }) {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
 }

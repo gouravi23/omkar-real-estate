@@ -1,25 +1,18 @@
 import { Router, type IRouter } from "express";
-import { eq, count } from "drizzle-orm";
-import { db, propertiesTable, inquiriesTable } from "@workspace/db";
+import { Property } from "../../models/Property";
+import { Inquiry } from "../../models/Inquiry";
 import { GetDashboardStatsResponse } from "@workspace/api-zod";
 import { requireAuth } from "../../middlewares/auth";
 
 const router: IRouter = Router();
 
 router.get("/admin/dashboard", requireAuth, async (_req, res): Promise<void> => {
-  const [allProps, allInqs] = await Promise.all([
-    db.select().from(propertiesTable),
-    db.select().from(inquiriesTable).orderBy(inquiriesTable.createdAt).limit(10),
+  const [allProps, recentInqs, unread, totalInquiries] = await Promise.all([
+    Property.find(),
+    Inquiry.find().sort({ createdAt: -1 }).limit(10),
+    Inquiry.countDocuments({ isRead: false }),
+    Inquiry.countDocuments(),
   ]);
-
-  const [unreadResult] = await db
-    .select({ count: count() })
-    .from(inquiriesTable)
-    .where(eq(inquiriesTable.isRead, false));
-
-  const [totalInqResult] = await db
-    .select({ count: count() })
-    .from(inquiriesTable);
 
   const byType: Record<string, number> = {};
   for (const p of allProps) {
@@ -32,10 +25,10 @@ router.get("/admin/dashboard", requireAuth, async (_req, res): Promise<void> => 
     soldProperties: allProps.filter((p) => p.status === "sold").length,
     rentedProperties: allProps.filter((p) => p.status === "rented").length,
     featuredProperties: allProps.filter((p) => p.featured).length,
-    totalInquiries: Number(totalInqResult?.count ?? 0),
-    unreadInquiries: Number(unreadResult?.count ?? 0),
-    recentInquiries: allInqs.map((i) => ({
-      id: String(i.id),
+    totalInquiries,
+    unreadInquiries: unread,
+    recentInquiries: recentInqs.map((i) => ({
+      id: String(i._id),
       propertyId: i.propertyId ?? null,
       propertyTitle: i.propertyTitle ?? null,
       name: i.name,

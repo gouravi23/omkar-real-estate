@@ -1,23 +1,9 @@
 import { Router, type IRouter } from "express";
-import { eq } from "drizzle-orm";
-import { db, inquiriesTable, propertiesTable } from "@workspace/db";
+import { Property } from "../models/Property";
+import { Inquiry, mapInquiry } from "../models/Inquiry";
 import { SubmitInquiryBody } from "@workspace/api-zod";
 
 const router: IRouter = Router();
-
-function mapInquiry(i: typeof inquiriesTable.$inferSelect) {
-  return {
-    id: String(i.id),
-    propertyId: i.propertyId ?? null,
-    propertyTitle: i.propertyTitle ?? null,
-    name: i.name,
-    phone: i.phone,
-    email: i.email,
-    message: i.message,
-    isRead: i.isRead,
-    createdAt: i.createdAt.toISOString(),
-  };
-}
 
 router.post("/inquiries", async (req, res): Promise<void> => {
   const parsed = SubmitInquiryBody.safeParse(req.body);
@@ -30,26 +16,17 @@ router.post("/inquiries", async (req, res): Promise<void> => {
 
   let propertyTitle: string | undefined;
   if (propertyId) {
-    const id = parseInt(propertyId, 10);
-    if (!isNaN(id)) {
-      const [prop] = await db
-        .select()
-        .from(propertiesTable)
-        .where(eq(propertiesTable.id, id));
-      propertyTitle = prop?.title;
-    }
+    const prop = await Property.findById(propertyId).catch(() => null);
+    propertyTitle = prop?.title;
   }
 
-  const [inquiry] = await db
-    .insert(inquiriesTable)
-    .values({
-      ...rest,
-      propertyId: propertyId ?? null,
-      propertyTitle: propertyTitle ?? null,
-    })
-    .returning();
+  const inquiry = await Inquiry.create({
+    ...rest,
+    propertyId: propertyId ?? null,
+    propertyTitle: propertyTitle ?? null,
+  });
 
-  res.status(201).json(mapInquiry(inquiry!));
+  res.status(201).json(mapInquiry(inquiry));
 });
 
 export { mapInquiry };

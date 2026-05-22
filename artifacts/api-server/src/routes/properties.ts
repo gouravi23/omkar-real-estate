@@ -1,6 +1,5 @@
 import { Router, type IRouter } from "express";
-import { eq, and, gte, lte, ilike, or } from "drizzle-orm";
-import { db, propertiesTable } from "@workspace/db";
+import { Property, mapProperty } from "../models/Property";
 import {
   ListPropertiesQueryParams,
   ListPropertiesResponse,
@@ -12,30 +11,6 @@ import {
 
 const router: IRouter = Router();
 
-function mapProperty(p: typeof propertiesTable.$inferSelect) {
-  return {
-    id: String(p.id),
-    title: p.title,
-    slug: p.slug,
-    description: p.description,
-    price: p.price,
-    location: p.location,
-    city: p.city,
-    propertyType: p.propertyType,
-    listingType: p.listingType as "buy" | "rent" | "lease",
-    bhk: p.bhk,
-    bathrooms: p.bathrooms,
-    area: p.area,
-    amenities: p.amenities,
-    images: p.images,
-    featured: p.featured,
-    status: p.status as "available" | "sold" | "rented",
-    lat: p.lat ?? null,
-    lng: p.lng ?? null,
-    createdAt: p.createdAt.toISOString(),
-  };
-}
-
 router.get("/properties", async (req, res): Promise<void> => {
   const parsed = ListPropertiesQueryParams.safeParse(req.query);
   if (!parsed.success) {
@@ -43,65 +18,43 @@ router.get("/properties", async (req, res): Promise<void> => {
     return;
   }
 
-  const {
-    listingType,
-    propertyType,
-    city,
-    bhk,
-    priceMin,
-    priceMax,
-    search,
-    page = 1,
-    limit = 12,
-  } = parsed.data;
+  const { listingType, propertyType, city, bhk, priceMin, priceMax, search, page = 1, limit = 12 } = parsed.data;
 
-  const conditions = [];
-  if (listingType) conditions.push(eq(propertiesTable.listingType, listingType));
-  if (propertyType) conditions.push(eq(propertiesTable.propertyType, propertyType));
-  if (city) conditions.push(ilike(propertiesTable.city, `%${city}%`));
-  if (bhk) conditions.push(eq(propertiesTable.bhk, bhk));
-  if (priceMin != null) conditions.push(gte(propertiesTable.price, priceMin));
-  if (priceMax != null) conditions.push(lte(propertiesTable.price, priceMax));
+  const filter: Record<string, unknown> = {};
+  if (listingType) filter.listingType = listingType;
+  if (propertyType) filter.propertyType = propertyType;
+  if (city) filter.city = { $regex: city, $options: "i" };
+  if (bhk) filter.bhk = bhk;
+  if (priceMin != null || priceMax != null) {
+    filter.price = {};
+    if (priceMin != null) (filter.price as Record<string, number>).$gte = priceMin;
+    if (priceMax != null) (filter.price as Record<string, number>).$lte = priceMax;
+  }
   if (search) {
-    conditions.push(
-      or(
-        ilike(propertiesTable.title, `%${search}%`),
-        ilike(propertiesTable.location, `%${search}%`),
-        ilike(propertiesTable.city, `%${search}%`)
-      )!
-    );
+    filter.$or = [
+      { title: { $regex: search, $options: "i" } },
+      { location: { $regex: search, $options: "i" } },
+      { city: { $regex: search, $options: "i" } },
+    ];
   }
 
-  const where = conditions.length > 0 ? and(...conditions) : undefined;
-
-  const allProperties = await db
-    .select()
-    .from(propertiesTable)
-    .where(where)
-    .orderBy(propertiesTable.createdAt);
-
-  const total = allProperties.length;
+  const total = await Property.countDocuments(filter);
   const totalPages = Math.ceil(total / limit);
   const offset = (page - 1) * limit;
-  const properties = allProperties.slice(offset, offset + limit).map(mapProperty);
 
-  res.json(
-    ListPropertiesResponse.parse({ properties, total, page, totalPages })
-  );
+  const docs = await Property.find(filter).sort({ createdAt: 1 }).skip(offset).limit(limit);
+  const properties = docs.map(mapProperty);
+
+  res.json(ListPropertiesResponse.parse({ properties, total, page, totalPages }));
 });
 
 router.get("/properties/featured", async (_req, res): Promise<void> => {
-  const properties = await db
-    .select()
-    .from(propertiesTable)
-    .where(eq(propertiesTable.featured, true))
-    .limit(8);
-
-  res.json(GetFeaturedPropertiesResponse.parse(properties.map(mapProperty)));
+  const docs = await Property.find({ featured: true }).limit(8);
+  res.json(GetFeaturedPropertiesResponse.parse(docs.map(mapProperty)));
 });
 
 router.get("/properties/stats", async (_req, res): Promise<void> => {
-  const all = await db.select().from(propertiesTable);
+  const all = await Property.find();
 
   const byType: Record<string, number> = {};
   const byCities: Record<string, number> = {};
@@ -130,17 +83,7 @@ router.get("/properties/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  const id = parseInt(params.data.id, 10);
-  if (isNaN(id)) {
-    res.status(404).json({ error: "Property not found" });
-    return;
-  }
-
-  const [property] = await db
-    .select()
-    .from(propertiesTable)
-    .where(eq(propertiesTable.id, id));
-
+  const property = await Property.findById(params.data.id).catch(() => null);
   if (!property) {
     res.status(404).json({ error: "Property not found" });
     return;

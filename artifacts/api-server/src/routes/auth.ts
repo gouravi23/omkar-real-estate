@@ -1,7 +1,6 @@
 import { Router, type IRouter } from "express";
 import bcrypt from "bcryptjs";
-import { eq } from "drizzle-orm";
-import { db, adminsTable } from "@workspace/db";
+import { Admin } from "../models/Admin";
 import {
   AdminLoginBody,
   AdminLoginResponse,
@@ -20,10 +19,7 @@ router.post("/auth/login", async (req, res): Promise<void> => {
   }
 
   const { email, password } = parsed.data;
-  const [admin] = await db
-    .select()
-    .from(adminsTable)
-    .where(eq(adminsTable.email, email));
+  const admin = await Admin.findOne({ email });
 
   if (!admin) {
     res.status(401).json({ error: "Invalid credentials" });
@@ -32,15 +28,16 @@ router.post("/auth/login", async (req, res): Promise<void> => {
 
   const valid = await bcrypt.compare(password, admin.passwordHash);
   if (!valid) {
+    logger.warn({ email }, "Invalid password attempt");
     res.status(401).json({ error: "Invalid credentials" });
     return;
   }
 
-  const token = signToken({ id: admin.id, email: admin.email, role: admin.role });
+  const token = signToken({ id: String(admin._id), email: admin.email, role: admin.role });
 
   const response = AdminLoginResponse.parse({
     token,
-    admin: { id: String(admin.id), email: admin.email, role: admin.role },
+    admin: { id: String(admin._id), email: admin.email, role: admin.role },
   });
   res.json(response);
 });
@@ -49,32 +46,25 @@ router.post("/auth/logout", (_req, res): void => {
   res.json({ success: true });
 });
 
-router.get(
-  "/auth/me",
-  requireAuth,
-  async (req: AuthRequest, res): Promise<void> => {
-    const adminId = req.adminId;
-    if (!adminId) {
-      res.status(401).json({ error: "Unauthorized" });
-      return;
-    }
-    const [admin] = await db
-      .select()
-      .from(adminsTable)
-      .where(eq(adminsTable.id, adminId));
-
-    if (!admin) {
-      res.status(401).json({ error: "Admin not found" });
-      return;
-    }
-
-    const response = GetAdminMeResponse.parse({
-      id: String(admin.id),
-      email: admin.email,
-      role: admin.role,
-    });
-    res.json(response);
+router.get("/auth/me", requireAuth, async (req: AuthRequest, res): Promise<void> => {
+  const adminId = req.adminId;
+  if (!adminId) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
   }
-);
+
+  const admin = await Admin.findById(adminId).catch(() => null);
+  if (!admin) {
+    res.status(401).json({ error: "Admin not found" });
+    return;
+  }
+
+  const response = GetAdminMeResponse.parse({
+    id: String(admin._id),
+    email: admin.email,
+    role: admin.role,
+  });
+  res.json(response);
+});
 
 export default router;

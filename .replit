@@ -33,3 +33,8 @@ externalPort = 3000
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+MONGODB_URI = "mongodb+srv://smartspend:smart123@cluster0.uo2oagn.mongodb.net/Real_estate?retryWrites=true&w=majority&appName=Cluster0"

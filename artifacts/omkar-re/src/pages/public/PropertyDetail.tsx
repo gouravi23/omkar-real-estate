@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { formatPrice, formatArea } from "@/lib/format";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PropertyMap } from "@/components/PropertyMap";
 
 const inquirySchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -206,19 +207,26 @@ export default function PropertyDetail() {
             {/* Location / Map */}
             <div>
               <h3 className="font-serif text-2xl text-foreground mb-6">Location</h3>
-              <div className="aspect-video w-full border border-border bg-card p-2">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0, filter: "grayscale(1) invert(1) contrast(0.8)" }}
-                  loading="lazy"
-                  allowFullScreen
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src={`https://www.google.com/maps/embed/v1/place?key=API_KEY_PLACEHOLDER&q=${encodeURIComponent(`${property.location}, ${property.city}, India`)}`}
-                ></iframe>
-                <div className="absolute inset-0 bg-background/10 pointer-events-none"></div>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2 uppercase tracking-widest text-center">Location is approximate. Exact details provided to verified clients.</p>
+              {property.lat && property.lng ? (
+                <>
+                  <div className="aspect-video w-full border border-border overflow-hidden">
+                    <PropertyMap
+                      lat={property.lat}
+                      lng={property.lng}
+                      title={property.title}
+                      approximate
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2 uppercase tracking-widest text-center">
+                    Location is approximate. Exact address provided to verified clients.
+                  </p>
+                </>
+              ) : (
+                <div className="aspect-video w-full border border-border bg-card flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                  <MapPin className="w-8 h-8 opacity-40" />
+                  <p className="text-sm uppercase tracking-widest">Map location not set for this property</p>
+                </div>
+              )}
             </div>
           </div>
 

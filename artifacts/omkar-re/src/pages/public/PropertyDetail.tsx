@@ -154,6 +154,21 @@ export default function PropertyDetail() {
               </div>
             </div>
 
+            {/* Property Video */}
+            {property.videoUrl && (
+              <div>
+                <h3 className="font-serif text-2xl text-foreground mb-6">Property Video</h3>
+                <div className="border border-border bg-black overflow-hidden">
+                  <video
+                    src={property.videoUrl}
+                    controls
+                    className="w-full max-h-[60vh] object-contain"
+                    poster={property.images?.[0]}
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Amenities */}
             {property.amenities && property.amenities.length > 0 && (
               <div>

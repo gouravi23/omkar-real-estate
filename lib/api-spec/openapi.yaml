@@ -513,6 +513,9 @@ components:
           type: array
           items:
             type: string
+        videoUrl:
+          type: string
+          nullable: true
         featured:
           type: boolean
         status:
@@ -558,6 +561,9 @@ components:
           type: array
           items:
             type: string
+        videoUrl:
+          type: string
+          nullable: true
         featured:
           type: boolean
         lat:
@@ -597,6 +603,9 @@ components:
           type: array
           items:
             type: string
+        videoUrl:
+          type: string
+          nullable: true
         featured:
           type: boolean
         lat:

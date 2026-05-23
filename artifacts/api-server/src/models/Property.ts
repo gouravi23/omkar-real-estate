@@ -14,6 +14,7 @@ export interface IProperty extends Document {
   area: number;
   amenities: string[];
   images: string[];
+  videoUrl: string | null;
   featured: boolean;
   status: "available" | "sold" | "rented";
   lat: number | null;
@@ -36,6 +37,7 @@ const PropertySchema = new Schema<IProperty>(
     area: { type: Number, required: true },
     amenities: { type: [String], default: [] },
     images: { type: [String], default: [] },
+    videoUrl: { type: String, default: null },
     featured: { type: Boolean, default: false },
     status: { type: String, enum: ["available", "sold", "rented"], default: "available" },
     lat: { type: Number, default: null },
@@ -60,6 +62,7 @@ export function mapProperty(p: IProperty) {
     area: p.area,
     amenities: p.amenities,
     images: p.images,
+    videoUrl: p.videoUrl ?? null,
     featured: p.featured,
     status: p.status,
     lat: p.lat ?? null,

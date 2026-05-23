@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, ArrowLeft } from "lucide-react";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { VideoUploader } from "@/components/admin/VideoUploader";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,6 +51,7 @@ export default function AdminPropertyForm() {
   const updateMutation = useUpdateProperty();
 
   const [images, setImages] = useState<string[]>([]);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
 
   const form = useForm<PropertyFormValues>({
     resolver: zodResolver(propertySchema),
@@ -89,6 +91,7 @@ export default function AdminPropertyForm() {
         featured: property.featured,
       });
       setImages(property.images);
+      setVideoUrl(property.videoUrl ?? null);
     }
   }, [isEdit, property, form]);
 
@@ -97,6 +100,7 @@ export default function AdminPropertyForm() {
       ...data,
       amenities: data.amenities.split(",").map(s => s.trim()).filter(Boolean),
       images,
+      videoUrl: videoUrl ?? undefined,
     };
 
     if (isEdit && id) {
@@ -220,6 +224,11 @@ export default function AdminPropertyForm() {
             <div className="space-y-3 md:col-span-2">
               <Label className="uppercase text-xs tracking-wider text-muted-foreground">Property Images</Label>
               <ImageUploader value={images} onChange={setImages} />
+            </div>
+
+            <div className="space-y-3 md:col-span-2">
+              <Label className="uppercase text-xs tracking-wider text-muted-foreground">Property Video <span className="text-muted-foreground font-normal normal-case">(optional · MP4, MOV, WEBM · max 200 MB)</span></Label>
+              <VideoUploader value={videoUrl} onChange={setVideoUrl} />
             </div>
 
             <div className="flex items-center space-x-2 md:col-span-2 mt-2">

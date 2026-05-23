@@ -23,6 +23,7 @@ export interface Property {
   area: number;
   amenities: string[];
   images: string[];
+  videoUrl?: string | null;
   featured: boolean;
   status: PropertyStatus;
   /** @nullable */

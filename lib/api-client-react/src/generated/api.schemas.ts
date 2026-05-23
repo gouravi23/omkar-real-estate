@@ -42,6 +42,7 @@ export interface Property {
   area: number;
   amenities: string[];
   images: string[];
+  videoUrl?: string | null;
   featured: boolean;
   status: PropertyStatus;
   /** @nullable */
@@ -73,6 +74,7 @@ export interface PropertyInput {
   area: number;
   amenities?: string[];
   images?: string[];
+  videoUrl?: string | null;
   featured?: boolean;
   /** @nullable */
   lat?: number | null;
@@ -102,6 +104,7 @@ export interface PropertyUpdate {
   area?: number;
   amenities?: string[];
   images?: string[];
+  videoUrl?: string | null;
   featured?: boolean;
   /** @nullable */
   lat?: number | null;

@@ -20,6 +20,7 @@ export interface PropertyInput {
   area: number;
   amenities?: string[];
   images?: string[];
+  videoUrl?: string | null;
   featured?: boolean;
   /** @nullable */
   lat?: number | null;

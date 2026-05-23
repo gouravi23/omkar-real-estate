@@ -9,7 +9,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <Link href="/" className="font-serif text-2xl tracking-widest text-primary hover:opacity-80 transition-opacity">
-            OMKAR <span className="text-foreground">REAL ESTATE</span>
+            OMKAR <span className="text-foreground">ESTATE AGENCY</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -72,7 +72,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="border-t border-border mt-16 pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} Omkar Real Estate. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Omkar Estate Agency. All rights reserved.</p>
             <div className="flex gap-4 mt-4 md:mt-0">
               <Link href="/admin/login" className="hover:text-primary transition-colors">Admin Portal</Link>
             </div>

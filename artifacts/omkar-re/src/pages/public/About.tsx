@@ -8,7 +8,7 @@ export default function About() {
         <div className="container mx-auto px-4 text-center max-w-4xl">
           <h1 className="font-serif text-5xl md:text-6xl text-foreground mb-8">The Benchmark for Luxury.</h1>
           <p className="text-xl text-muted-foreground font-light leading-relaxed">
-            Founded on the principles of absolute discretion, unmatched market intelligence, and uncompromising service, Omkar Real Estate has quietly become Mumbai's most trusted advisor for high-net-worth property transactions.
+            Founded on the principles of absolute discretion, unmatched market intelligence, and uncompromising service, Omkar Estate Agency has quietly become Mumbai's most trusted advisor for high-net-worth property transactions.
           </p>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function About() {
                   We operate in a tier of the market where standard brokerage models fall short. Our clients—industrialists, generational families, and corporate leaders—require an advisory firm that operates with the rigor of a private bank.
                 </p>
                 <p>
-                  At Omkar Real Estate, we limit the number of clients we represent to ensure dedicated, senior-partner-led service. We handle the entire lifecycle of luxury real estate: from discreet off-market acquisitions and bespoke marketing campaigns to complex legal structuring and negotiations.
+                  At Omkar Estate Agency, we limit the number of clients we represent to ensure dedicated, senior-partner-led service. We handle the entire lifecycle of luxury real estate: from discreet off-market acquisitions and bespoke marketing campaigns to complex legal structuring and negotiations.
                 </p>
                 <p>
                   We do not chase volume. We execute perfection.

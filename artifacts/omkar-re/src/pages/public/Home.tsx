@@ -17,8 +17,8 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-background/60 z-10" />
           <img 
-            src="https://images.unsplash.com/photo-1600607687931-5701d6fc3e61?auto=format&fit=crop&q=80&w=2070" 
-            alt="Luxury Mansion" 
+            src="https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
+            alt="Luxury Property"
             className="w-full h-full object-cover"
           />
         </div>
@@ -38,45 +38,6 @@ export default function Home() {
             <Button asChild size="lg" variant="outline" className="rounded-none border-foreground text-foreground hover:bg-foreground hover:text-background w-full sm:w-auto uppercase tracking-widest px-8">
               <Link href="/contact">Private Consultation</Link>
             </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Intro / Stats */}
-      <section className="py-24 bg-card border-y border-border relative">
-        {/* Subtle noise texture */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}></div>
-        
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="font-serif text-3xl md:text-5xl mb-6 text-foreground leading-tight">Where discretion meets distinction.</h2>
-              <p className="text-muted-foreground text-lg mb-8 leading-relaxed font-light">
-                For over a decade, Omkar Real Estate has been the quiet force behind Mumbai's most significant property transactions. We don't just sell homes; we curate lifestyles for those who demand nothing less than extraordinary.
-              </p>
-              <Link href="/about" className="inline-flex items-center text-primary uppercase tracking-widest text-sm font-medium hover:opacity-80 transition-opacity">
-                Our Heritage <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-8 lg:pl-12">
-              <div className="border-l border-primary/30 pl-6">
-                <div className="font-serif text-4xl text-primary mb-2">{stats?.total || "50"}+</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">Exclusive Listings</div>
-              </div>
-              <div className="border-l border-primary/30 pl-6">
-                <div className="font-serif text-4xl text-primary mb-2">₹10Cr+</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">Avg. Transaction</div>
-              </div>
-              <div className="border-l border-primary/30 pl-6">
-                <div className="font-serif text-4xl text-primary mb-2">100%</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">Discretion</div>
-              </div>
-              <div className="border-l border-primary/30 pl-6">
-                <div className="font-serif text-4xl text-primary mb-2">15</div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">Years Excellence</div>
-              </div>
-            </div>
           </div>
         </div>
       </section>

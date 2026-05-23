@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useListProperties } from "@workspace/api-client-react";
-import { MapPin, Search, SlidersHorizontal } from "lucide-react";
+import { MapPin, Search, Play } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -125,7 +125,23 @@ export default function Properties() {
               {data?.properties.map((property) => (
                 <Link key={property.id} href={`/properties/${property.id}`} className="group block relative bg-card border border-border hover:border-primary/50 transition-colors">
                   <div className="aspect-[4/3] overflow-hidden relative">
-                    {property.images?.[0] ? (
+                    {property.videoUrl ? (
+                      <>
+                        <video
+                          src={property.videoUrl}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          poster={property.images?.[0] || undefined}
+                        />
+                        <div className="absolute bottom-4 left-4 flex items-center gap-1.5 bg-black/60 backdrop-blur text-white px-2.5 py-1 text-[10px] uppercase tracking-wider">
+                          <Play className="w-3 h-3 fill-white" />
+                          Video Tour
+                        </div>
+                      </>
+                    ) : property.images?.[0] ? (
                       <img
                         src={property.images[0]}
                         alt={property.title}

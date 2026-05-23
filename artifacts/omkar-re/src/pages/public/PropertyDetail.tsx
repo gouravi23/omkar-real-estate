@@ -3,7 +3,7 @@ import { useGetProperty, useSubmitInquiry } from "@workspace/api-client-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { MapPin, BedDouble, Bath, SquareSquare, Check, ArrowLeft, Loader2, Phone } from "lucide-react";
+import { MapPin, BedDouble, Bath, SquareSquare, Check, ArrowLeft, Loader2, Phone, Play } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -92,20 +92,39 @@ export default function PropertyDetail() {
         </div>
       </div>
 
-      {/* Hero Image Gallery */}
-      <div className="w-full h-[50vh] md:h-[70vh] flex overflow-x-auto snap-x snap-mandatory hide-scrollbar border-b border-border bg-black">
-        {property.images && property.images.length > 0 ? (
-          property.images.map((img, idx) => (
-            <img 
-              key={idx} 
-              src={img} 
-              alt={`${property.title} - ${idx + 1}`} 
-              className="w-full md:w-auto h-full object-cover flex-shrink-0 snap-center md:flex-1"
+      {/* Hero — Video cover or image gallery */}
+      <div className="w-full h-[50vh] md:h-[70vh] border-b border-border bg-black relative overflow-hidden">
+        {property.videoUrl ? (
+          <>
+            <video
+              src={property.videoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover"
+              poster={property.images?.[0] || undefined}
             />
-          ))
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+            <div className="absolute bottom-6 left-6 flex items-center gap-2 bg-black/60 backdrop-blur text-white px-3 py-1.5 text-xs uppercase tracking-widest border border-white/20">
+              <Play className="w-3.5 h-3.5 fill-white" />
+              Video Tour
+            </div>
+          </>
+        ) : property.images && property.images.length > 0 ? (
+          <div className="w-full h-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar">
+            {property.images.map((img, idx) => (
+              <img
+                key={idx}
+                src={img}
+                alt={`${property.title} - ${idx + 1}`}
+                className="w-full md:w-auto h-full object-cover flex-shrink-0 snap-center md:flex-1"
+              />
+            ))}
+          </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground uppercase tracking-widest">
-            No Images Available
+            No Media Available
           </div>
         )}
       </div>

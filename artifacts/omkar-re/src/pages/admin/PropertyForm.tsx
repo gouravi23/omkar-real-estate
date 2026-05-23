@@ -227,7 +227,7 @@ export default function AdminPropertyForm() {
             </div>
 
             <div className="space-y-3 md:col-span-2">
-              <Label className="uppercase text-xs tracking-wider text-muted-foreground">Property Video <span className="text-muted-foreground font-normal normal-case">(optional · MP4, MOV, WEBM · max 200 MB)</span></Label>
+              <Label className="uppercase text-xs tracking-wider text-muted-foreground">Cover Video <span className="text-muted-foreground font-normal normal-case">(optional · replaces cover image · also shown as property walkthrough · MP4, MOV, WEBM · max 200 MB)</span></Label>
               <VideoUploader value={videoUrl} onChange={setVideoUrl} />
             </div>
 
